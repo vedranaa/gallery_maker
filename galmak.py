@@ -36,7 +36,7 @@ def make_gallery(photos_folder, nr_columns=4, clickable=True,
 
     #  Get hold of images.
     top_folder, foldername = os.path.split(photos_folder)
-    extensions = ['.jpeg', '.jpg', '.png', '.gif']
+    extensions = ['.jpeg', '.jpg', '.png', '.gif', '.webp']
     files = os.listdir(photos_folder)
     files = sorted(files)
     images = [f for f in files if os.path.splitext(f)[1].lower() in extensions]
@@ -62,7 +62,7 @@ def make_gallery(photos_folder, nr_columns=4, clickable=True,
 
 
 def fix_images(folder_in, folder_out, max_size=2000, 
-               from_ext = ['.jpeg', '.jpg', '.png', '.gif'], to_ext='.png', 
+               from_ext = ['.jpeg', '.jpg', '.png', '.gif', '.webp'], to_ext='.png',
                name_as='image'):
     '''
     Processes all images in folder_in and saves in folder_out.
@@ -332,7 +332,7 @@ def main():
             sys.exit()
         
         if args.from_ext is None:
-            args.from_ext = ['.jpeg', '.jpg', '.png', '.gif']
+            args.from_ext = ['.jpeg', '.jpg', '.png', '.gif', '.webp']
         else:
             args.from_ext = args.from_ext.split()
         

@@ -7,7 +7,7 @@ See example html files generatied using gallery maker: [Fru Jensen](https://vedr
 Either install the package from PyPI with `pip install gallery-maker` or install from source.
 
 ## SIMPLEST USE
-For the simplest use, navigate to a folder with images and run `gallery_maker`. (Note the underscore, not hyphen.) This will find images (jpg, png or gif) and create a html file of a gallery with images. Images may be either directly in the folder or in one subfolder.
+For the simplest use, navigate to a folder with images and run `gallery_maker`. (Note the underscore, not hyphen.) This will find images (jpg, png, gif or webp) and create a html file of a gallery with images. Images may be either directly in the folder or in one subfolder.
 
 For use as python module, and additional CLI options, see below.
 
@@ -57,7 +57,7 @@ For custom behaviour use the following options:
 
 Specifying any of the following options will trigger image conversion before creating the gallery. The converted images will be saved in a subfolder of the folder the gallery, named `_processed_`. In this case, the original images are not used in the gallery.
 
-- `--from_ext` string. A string listing extension of the images to be converted. It should be space-separated and enclosed in quotes. Example: `--from_ext ".jpeg .jpg .png .gif"`. Defaults to `".jpeg .jpg .png .gif"`. Also supported are `.pdf` and `.heic`, but these require additional dependencies.
+- `--from_ext` string. A string listing extension of the images to be converted. It should be space-separated and enclosed in quotes. Example: `--from_ext ".jpeg .jpg .png .gif .webp"`. Defaults to `".jpeg .jpg .png .gif .webp"`. Also supported are `.pdf` and `.heic`, but these require additional dependencies.
 - `--to_ext` string or None. Extension used when saving. If None, the original extension is used. 
 - `--max_size` int or None. Maximal size of (any) image side. Defaults to None which keeps original image dimension.
 - `--to_ext` to specify the extension of the converted images. If None, the original extension is used as much as possible, but `jpg` is used for `pdf` and `heic` images. Defaults to None.
@@ -69,7 +69,7 @@ gallery_maker --nr_columns 3 --clickable False --filename my_gallery.html --wind
 ```
 
 ## SUPPORTED IMAGE FORMATS
-The following image formats are supported: `jpeg`, `jpg`, `png`, `gif`, `pdf` (requires `pdf2image` and `poppler`), `heic` (requires `pillow_heif`).
+The following image formats are supported: `jpeg`, `jpg`, `png`, `gif`, `webp`, `pdf` (requires `pdf2image` and `poppler`), `heic` (requires `pillow_heif`).
   
 ## KNOWN ISSUES
 The library for reading `heic` images seems not to be working if I use code from the command line. It works fine if I use the same code in a script. I don't know why, it has something to do with module/package loading, so it might work for you.
