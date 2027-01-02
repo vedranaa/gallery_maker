@@ -233,6 +233,11 @@ def make_click_support(clickable):
         '  document.getElementById("img01").src = element.src;',
         '  document.getElementById("modal01").style.display = "block";',
         '}',
+        'document.addEventListener("keydown", function (event) {',
+        '  if (event.key === "Escape" || event.key === "Esc" || event.keyCode === 27) {',
+        '    document.getElementById("modal01").style.display = "none";',
+        '  }',
+        '});',
         '</script>',
         ''] * clickable
 
