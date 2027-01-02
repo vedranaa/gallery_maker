@@ -49,10 +49,12 @@ def make_gallery(photos_folder, nr_columns=4, clickable=True,
     pre = make_pre(nr_columns, clickable, window_title, gallery_title)
     photo_grid = make_photo_grid(paths, nr_columns, clickable)
     modal, script = make_click_support(clickable)
+    keyboard_navigation = make_keyboard_navigation()
     footer = make_footer(footer_text)
     seq1, seq2 = make_seq()
 
-    lines =  pre + photo_grid + modal + footer + seq1 + script + seq2
+    lines = (pre + photo_grid + modal + footer + seq1 + script +
+             keyboard_navigation + seq2)
     
     #  Save the file.
     #  TODO: Check whether file already exists and abort if yes.
@@ -237,6 +239,23 @@ def make_click_support(clickable):
         ''] * clickable
 
     return modal, script
+
+
+def make_keyboard_navigation():
+
+    return ['<script>',
+        '// Keyboard page navigation',
+        'document.addEventListener("keydown", function (event) {',
+        '  if (event.target && /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) {',
+        '    return;',
+        '  }',
+        '  if (event.key === " " || event.key === "Spacebar" || event.code === "Space" || event.keyCode === 32) {',
+        '    event.preventDefault();',
+        '    window.scrollBy(0, window.innerHeight);',
+        '  }',
+        '});',
+        '</script>',
+        '']
 
 
 def make_footer(footer_text):
